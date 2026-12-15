@@ -78,3 +78,32 @@
   object-position:center;
   filter:contrast(1.06) saturate(.9) drop-shadow(0 8px 18px rgba(0,0,0,.65));
 }
+
+
+/* HEADER BRAND IMAGE — use the Spartan banner only in the header */
+.header{
+  height:96px;
+}
+.brand{
+  display:block;
+  flex:0 1 auto;
+  line-height:0;
+  max-width:calc(100% - 70px);
+}
+.brand img{
+  display:block;
+  width:min(340px, 38vw);
+  height:auto;
+  max-height:82px;
+  object-fit:contain;
+  object-position:left center;
+}
+@media(max-width:620px){
+  .header{
+    height:76px;
+  }
+  .brand img{
+    width:min(250px, calc(100vw - 112px));
+    max-height:66px;
+  }
+}
