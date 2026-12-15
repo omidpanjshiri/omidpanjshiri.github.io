@@ -107,3 +107,57 @@
     max-height:66px;
   }
 }
+
+
+/* FINAL HEADER IMAGE SIZE FIX — keep banner inside the original header space */
+.header{
+  height:96px !important;
+  min-height:96px;
+  overflow:hidden;
+  gap:12px;
+}
+.header .brand{
+  display:block !important;
+  flex:0 1 auto !important;
+  width:min(340px, calc(100% - 84px)) !important;
+  max-width:calc(100% - 84px) !important;
+  min-width:0 !important;
+  overflow:hidden;
+  line-height:0;
+}
+.header .brand img{
+  display:block !important;
+  width:100% !important;
+  max-width:340px !important;
+  height:auto !important;
+  max-height:82px !important;
+  object-fit:contain !important;
+  object-position:left center !important;
+}
+.header .menu{
+  flex:0 0 42px;
+  width:42px;
+  min-width:42px;
+}
+@media(max-width:620px){
+  .header{
+    height:76px !important;
+    min-height:76px;
+    padding-left:5%;
+    padding-right:5%;
+  }
+  .header .brand{
+    width:min(250px, calc(100% - 64px)) !important;
+    max-width:calc(100% - 64px) !important;
+  }
+  .header .brand img{
+    width:100% !important;
+    max-width:250px !important;
+    max-height:62px !important;
+  }
+  .header .menu{
+    flex-basis:38px;
+    width:38px;
+    min-width:38px;
+  }
+}
