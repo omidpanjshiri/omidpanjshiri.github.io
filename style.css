@@ -54,3 +54,17 @@
     letter-spacing:1.5px;
   }
 }
+
+/* OMID PANJSHIRI — PHOTO INSIDE THE EXISTING OCTAGON ONLY */
+.octagon {
+  background:
+    linear-gradient(rgba(5, 6, 9, 0.10), rgba(5, 6, 9, 0.18)),
+    url("./assets/omid-octagon-photo.jpg") center 38% / cover no-repeat !important;
+  overflow: hidden;
+}
+
+.octagon b,
+.octagon span {
+  display: none !important;
+}
+
