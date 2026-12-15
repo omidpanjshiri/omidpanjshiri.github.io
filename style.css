@@ -68,3 +68,14 @@
   display: none !important;
 }
 
+
+
+/* HEADER CAGE BACKGROUND — only the existing top navigation area */
+.header{
+  background-image:
+    linear-gradient(90deg,rgba(5,6,8,.88) 0%,rgba(5,6,8,.72) 48%,rgba(5,6,8,.60) 100%),
+    url("./assets/header-cage-bg.jpg");
+  background-size:cover;
+  background-position:center 52%;
+  background-repeat:no-repeat;
+}
