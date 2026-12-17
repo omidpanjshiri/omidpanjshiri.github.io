@@ -365,3 +365,91 @@
     min-height:58px !important;
   }
 }
+
+
+/* SHOGUN CHALLENGER SERIES 4 — TEMPORARY EVENT ANNOUNCEMENT */
+.event-ad[hidden]{display:none !important}
+.event-ad{
+  position:fixed;inset:0;z-index:9999;
+  display:flex;align-items:center;justify-content:center;
+  padding:18px;
+  font-family:Inter,Arial,sans-serif;
+}
+.event-ad__backdrop{
+  position:absolute;inset:0;
+  background:rgba(0,0,0,.86);
+  backdrop-filter:blur(5px);
+  -webkit-backdrop-filter:blur(5px);
+}
+.event-ad__card{
+  position:relative;z-index:1;
+  width:min(100%,520px);
+  max-height:92vh;max-height:92dvh;
+  display:flex;flex-direction:column;
+  overflow:hidden;
+  background:#0c0d11;
+  border:1px solid rgba(239,16,48,.72);
+  border-radius:18px;
+  box-shadow:0 24px 80px rgba(0,0,0,.8),0 0 32px rgba(237,16,43,.14);
+  animation:eventAdIn .28s ease-out both;
+}
+.event-ad__top{
+  flex:0 0 auto;
+  min-height:58px;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:9px 12px 9px 16px;
+  background:linear-gradient(90deg,#151116,#090a0d);
+}
+.event-ad__badge{
+  display:inline-flex;align-items:center;
+  padding:7px 14px;border-radius:30px;
+  background:#ed102b;color:#fff;
+  font-size:12px;font-weight:800;letter-spacing:1.1px;
+}
+.event-ad__close{
+  width:40px;height:40px;flex:0 0 40px;
+  display:grid;place-items:center;
+  border:1px solid rgba(255,255,255,.65);
+  border-radius:50%;
+  background:#191a20;color:#fff;
+  font:400 30px/1 Arial,sans-serif;
+  cursor:pointer;
+  -webkit-tap-highlight-color:transparent;
+}
+.event-ad__close:hover{background:#ed102b;border-color:#ed102b}
+.event-ad__poster{
+  display:block;
+  width:100%;height:auto;
+  max-height:calc(92vh - 112px);
+  max-height:calc(92dvh - 112px);
+  object-fit:contain;
+  object-position:center;
+  background:#050505;
+}
+.event-ad__bottom{
+  flex:0 0 auto;
+  min-height:46px;
+  display:flex;align-items:center;justify-content:center;
+  padding:8px 12px;
+  color:#aaa;
+  font-size:9px;font-weight:700;letter-spacing:1.25px;
+  text-align:center;
+  background:#0c0d11;
+}
+@keyframes eventAdIn{
+  from{opacity:0;transform:translateY(12px) scale(.985)}
+  to{opacity:1;transform:translateY(0) scale(1)}
+}
+@media(max-width:620px){
+  .event-ad{padding:12px}
+  .event-ad__card{width:min(100%,440px);border-radius:15px}
+  .event-ad__top{min-height:52px;padding:7px 10px 7px 13px}
+  .event-ad__poster{
+    max-height:calc(92vh - 104px);
+    max-height:calc(92dvh - 104px);
+  }
+  .event-ad__bottom{min-height:42px;font-size:8px;letter-spacing:1px}
+}
+@media(prefers-reduced-motion:reduce){
+  .event-ad__card{animation:none}
+}
