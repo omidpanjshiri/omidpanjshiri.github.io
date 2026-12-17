@@ -48,4 +48,37 @@
   } else {
     updateYear();
   }
+
+  // Show the event announcement on every visit until the campaign end date.
+  // Closing it dismisses it only for the current page view.
+  const initEventAd = () => {
+    const ad = document.getElementById('event-ad');
+    if (!ad) return;
+
+    const campaignEndsAt = new Date('2027-01-16T23:59:59-05:00');
+    if (Date.now() > campaignEndsAt.getTime()) return;
+
+    ad.hidden = false;
+    document.body.classList.add('event-ad-open');
+
+    const closeAd = () => {
+      ad.hidden = true;
+      document.body.classList.remove('event-ad-open');
+    };
+
+    ad.querySelectorAll('[data-event-ad-close]').forEach((control) => {
+      control.addEventListener('click', closeAd);
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && !ad.hidden) closeAd();
+    }, { once: false });
+  };
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initEventAd, { once: true });
+  } else {
+    initEventAd();
+  }
+
 })();
